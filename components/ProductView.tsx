@@ -164,7 +164,7 @@ export function ProductView({ product }: { product: Product }) {
               View all
             </Link>
           </div>
-          <div className="mt-10 grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-6 lg:grid-cols-3">
+          <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
             {others.map((p) => (
               <ProductCard key={p.slug} p={p} />
             ))}

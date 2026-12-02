@@ -24,7 +24,7 @@ export default function ShopPage() {
       </section>
       <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-20">
         <ShopFilter counts={counts}>
-          <div className="grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-6 sm:gap-y-14 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
             {products.map((p) => (
               <ProductCard key={p.slug} p={p} />
             ))}

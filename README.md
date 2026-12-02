@@ -5,7 +5,7 @@ cannot overload them. Orders go to a **Google Sheet** through a free Google Apps
 **edtbeauty.store/admin** (or straight in the sheet).
 
 ```
-Meta / TikTok ad ──▶ edtbeauty.store (static, Cloudflare Pages)
+Meta / TikTok ad ──▶ edtbeauty.store (static, Cloudflare)
                           │ order form (POST)
                           ▼
                 Google Apps Script  ──▶  Google Sheet (Orders · Latest · Dashboard)
@@ -53,20 +53,52 @@ The URL stays the same. (Saving alone does not update the live script.)
 
 `Check` = the form was filled in under 2 seconds (often a bot). The order is kept; call before you ship it.
 
-## 2. Deploy the site (Cloudflare Pages, free)
+## 2. Deploy the site (Cloudflare, free) — already live
 
-1. Push this folder to GitHub. In Cloudflare: **Workers & Pages → Create → Pages → Connect to Git**.
-2. Build command `npm run build` · Output directory `out` · Environment variables:
-   | Variable | Value |
-   |---|---|
-   | `NEXT_PUBLIC_ORDER_ENDPOINT` | The `/exec` URL from step 1 |
-   | `NEXT_PUBLIC_WHATSAPP` | Your WhatsApp number, e.g. `923001234567` |
-   | `NEXT_PUBLIC_META_PIXEL_ID` | Meta pixel id |
-   | `NEXT_PUBLIC_TIKTOK_PIXEL_ID` | TikTok pixel id |
-   | `NEXT_PUBLIC_GA_ID` | *(optional)* GA4 id |
-3. **Custom domains → edtbeauty.store**. SSL is automatic.
+The site is hosted on Cloudflare (Workers static assets, the current form of Cloudflare Pages) as the project
+**edtbeauty-store**, on `edtbeauty.store` and `www.edtbeauty.store`, with a backup address at
+`https://edtbeauty-store.edtbeauty-store.workers.dev`. Settings live in `wrangler.jsonc`. DNS for the domain is
+managed in Cloudflare (GoDaddy's nameservers point to Cloudflare), so add future DNS records, such as email, there.
 
-These values are baked in at build time: after changing one, run **Retry deployment**.
+To publish a change:
+
+```bash
+npm run build
+npx wrangler deploy        # first time on a new computer: npx wrangler login
+```
+
+Site settings are baked in at build time, so put them in a `.env.local` file (never committed) before building:
+
+| Variable | Value |
+|---|---|
+| `NEXT_PUBLIC_ORDER_ENDPOINT` | Now `/api/order` (set in `.env.production`: orders by email, below). Later, the `/exec` URL from step 1. While empty, the order form sends people to WhatsApp |
+| `NEXT_PUBLIC_WHATSAPP` | Your WhatsApp number, e.g. `923001234567` (currently a placeholder) |
+| `NEXT_PUBLIC_META_PIXEL_ID` | Meta pixel id |
+| `NEXT_PUBLIC_TIKTOK_PIXEL_ID` | TikTok pixel id |
+| `NEXT_PUBLIC_GA_ID` | *(optional)* GA4 id |
+
+## Order emails (Resend) — how orders arrive right now
+
+Until the Google Sheet is connected, orders go through a small function on the same Cloudflare Worker
+(`worker/index.ts`, at `edtbeauty.store/api/order`), which sends them with **Resend** from
+`orders@edtbeauty.store` (domain verified in Resend; its DNS records are in Cloudflare):
+
+- **Shop email** to `editbeauty143@gmail.com` (`ORDER_EMAIL_TO` in `wrangler.jsonc`) for every order: customer,
+  phone, address, product, total, ad source, plus "Confirm on WhatsApp" and "Call customer" buttons. Reply goes to
+  the customer if they gave an email.
+- **Customer confirmation** to the customer's email, when they filled in the optional email field.
+- The worker charges prices from `lib/products.ts`, not the browser's. The same order key, or the same phone
+  ordering the same product within 6 hours, is not emailed twice. `[CHECK]` in the subject = form filled in
+  under 2 seconds (often a bot); call before shipping.
+- If the shop email cannot be sent, the customer sees the WhatsApp fallback, so no order is silently lost.
+
+The Resend API key is a Worker **secret**, never in the code. To set or replace it, either run
+`npx wrangler secret put RESEND_API_KEY` here, or in Cloudflare: Workers & Pages → edtbeauty-store → Settings →
+Variables and Secrets → Add → type **Secret**, name `RESEND_API_KEY`.
+
+**Limits:** Resend's free plan allows about 100 emails a day and 3,000 a month (check resend.com/pricing). An
+order with a customer email uses 2. Past the limit, orders fall back to WhatsApp, so upgrade Resend or connect the
+Google Sheet before ad spend grows.
 
 ## Admin panel — edtbeauty.store/admin
 

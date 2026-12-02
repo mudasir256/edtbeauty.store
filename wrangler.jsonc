@@ -1,0 +1,30 @@
+// Cloudflare Worker for edtbeauty.store (free plan).
+// - Static site from ./out (Next.js export) for every path.
+// - worker/index.ts handles only /api/* (order emails through Resend).
+// Publish an update:  npm run build && npx wrangler deploy
+// Resend key (once):  npx wrangler secret put RESEND_API_KEY
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "edtbeauty-store",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-29",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "ORDER_EMAIL_TO": "editbeauty143@gmail.com",
+    "ORDER_EMAIL_FROM": "Edit Beauty <orders@edtbeauty.store>"
+  },
+  "observability": { "enabled": true },
+  "routes": [
+    { "pattern": "edtbeauty.store", "custom_domain": true },
+    { "pattern": "www.edtbeauty.store", "custom_domain": true }
+  ]
+}

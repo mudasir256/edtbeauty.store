@@ -8,7 +8,9 @@ import { readAttribution, track } from "@/lib/tracking";
 import { DeliveryEstimate } from "./DeliveryEstimate";
 import { IconCash, IconShield, IconTruck, IconWhatsApp } from "./Icons";
 
-type Errors = Partial<Record<"name" | "phone" | "city" | "address", string>>;
+type Errors = Partial<Record<"name" | "phone" | "email" | "city" | "address", string>>;
+
+const EMAIL_RE = /^[^\s@<>()",;]+@[^\s@<>()",;]+\.[a-z]{2,}$/i;
 
 function newKey() {
   return typeof crypto !== "undefined" && "randomUUID" in crypto
@@ -18,10 +20,11 @@ function newKey() {
 
 export function OrderForm({ product, compact = false }: { product: Product; compact?: boolean }) {
   const router = useRouter();
-  const defaultPkg = product.packages.find((p) => p.badge?.startsWith("Most"))?.id || product.packages[0].id;
+  const defaultPkg = product.packages[0].id; // 1 jar is pre-selected; bigger sets are an upgrade the customer picks
   const [pkgId, setPkgId] = useState(defaultPkg);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
   const [city, setCity] = useState("");
   const [address, setAddress] = useState("");
   const [note, setNote] = useState("");
@@ -68,6 +71,7 @@ export function OrderForm({ product, compact = false }: { product: Product; comp
     const e: Errors = {};
     if (name.trim().length < 3) e.name = "Apna poora naam likhein.";
     if (!normalizePhone(phone)) e.phone = "Sahi mobile number likhein, jaise 0300 1234567.";
+    if (email.trim() && !EMAIL_RE.test(email.trim())) e.email = "Email sahi likhein, ya khali chhor dein.";
     if (city.trim().length < 2) e.city = "City select ya type karein.";
     if (address.trim().length < 10) e.address = "Ghar no., gali aur area likhein taake rider aasani se pohnche.";
     return e;
@@ -95,6 +99,7 @@ export function OrderForm({ product, compact = false }: { product: Product; comp
       key: key.current,
       name: name.trim(),
       phone: normalizePhone(phone),
+      email: email.trim(),
       city: city.trim(),
       address: address.trim(),
       note: note.trim(),
@@ -263,6 +268,23 @@ export function OrderForm({ product, compact = false }: { product: Product; comp
             aria-invalid={!!errors.phone}
             aria-describedby={errors.phone ? "e-phone" : undefined}
             maxLength={16}
+          />
+        </Field>
+        <Field id="email" label="Email (optional — for your order confirmation)" error={errors.email}>
+          <input
+            id="f-email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="aap@example.com"
+            type="email"
+            inputMode="email"
+            className="input"
+            autoComplete="email"
+            autoCapitalize="off"
+            spellCheck={false}
+            aria-invalid={!!errors.email}
+            aria-describedby={errors.email ? "e-email" : undefined}
+            maxLength={120}
           />
         </Field>
         <Field id="city" label="City" error={errors.city}>

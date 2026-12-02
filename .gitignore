@@ -4,3 +4,7 @@ out
 .env
 .env.local
 .DS_Store
+
+# Cloudflare deploy cache
+.wrangler
+.dev.vars
