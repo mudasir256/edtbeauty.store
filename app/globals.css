@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 7rem;
+  /* clip (not hidden) so sticky elements keep working */
+  overflow-x: clip;
+}
+
+body {
+  @apply bg-cream-light text-ink antialiased;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #e6cd8e;
+  color: #16140f;
+}
+
+:focus-visible {
+  outline: 2px solid #8a6418;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@layer components {
+  .input {
+    @apply w-full rounded-2xl border border-ink/15 bg-white px-4 py-3 text-[16px] text-ink outline-none transition placeholder:text-stone-muted/70;
+  }
+  .input:focus {
+    border-color: #8a6418;
+    box-shadow: 0 0 0 3px rgba(196, 151, 63, 0.22);
+  }
+  .input[aria-invalid="true"] {
+    border-color: #b91c1c;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-medium uppercase tracking-[0.28em] text-gold-deep;
+  }
+
+  /* Classical arch frame for product photography */
+  .arch {
+    border-radius: 999px 999px 28px 28px;
+  }
+
+  /* Thin gold rule with a diamond in the middle */
+  .ornament {
+    @apply flex items-center gap-3 text-gold;
+  }
+  .ornament::before,
+  .ornament::after {
+    content: "";
+    @apply h-px flex-1 bg-gradient-to-r from-transparent via-gold/60 to-transparent;
+  }
+
+  .gold-text {
+    background: linear-gradient(100deg, #8a6418 0%, #c4973f 30%, #e6cd8e 50%, #c4973f 70%, #8a6418 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+}
+
+/* Scroll reveal: elements start visible; JS adds .reveal-ready to animate. */
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal-ready [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Shop category filter (components/ShopFilter.tsx) */
+[data-filter="Face"] [data-cat]:not([data-cat="Face"]),
+[data-filter="Hair"] [data-cat]:not([data-cat="Hair"]),
+[data-filter="Men"] [data-cat]:not([data-cat="Men"]),
+[data-filter="Wellness"] [data-cat]:not([data-cat="Wellness"]) {
+  display: none;
+}
+[data-filter] [data-cat] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Swipe rows: keep touch scrolling, hide the bar */
+.no-scrollbar {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
