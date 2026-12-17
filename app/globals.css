@@ -128,3 +128,11 @@ details > summary::-webkit-details-marker {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* Corner WhatsApp button (components/WhatsAppFloat.tsx): on phones, sit above the product page's
+   sticky "Order now" bar while it is showing (bar = 12px top padding + 56px button + bottom padding). */
+@media (max-width: 767px) {
+  body:has([data-sticky-buy][aria-hidden="false"]) [data-wa-float] {
+    bottom: calc(max(env(safe-area-inset-bottom), 12px) + 80px);
+  }
+}

@@ -72,7 +72,7 @@ Site settings are baked in at build time, so put them in a `.env.local` file (ne
 | Variable | Value |
 |---|---|
 | `NEXT_PUBLIC_ORDER_ENDPOINT` | Now `/api/order` (set in `.env.production`: orders by email, below). Later, the `/exec` URL from step 1. While empty, the order form sends people to WhatsApp |
-| `NEXT_PUBLIC_WHATSAPP` | Your WhatsApp number, e.g. `923001234567` (currently a placeholder) |
+| `NEXT_PUBLIC_WHATSAPP` | Shop WhatsApp in international format: `923334715487` (0333 4715487), set in `.env.production` |
 | `NEXT_PUBLIC_META_PIXEL_ID` | Meta pixel id |
 | `NEXT_PUBLIC_TIKTOK_PIXEL_ID` | TikTok pixel id |
 | `NEXT_PUBLIC_GA_ID` | *(optional)* GA4 id |

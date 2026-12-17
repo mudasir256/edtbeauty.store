@@ -3,7 +3,7 @@ export const site = {
   domain: "edtbeauty.store",
   url: "https://edtbeauty.store",
   tagline: "Radiance, by ritual.",
-  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP || "923001234567",
+  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP || "923334715487",
   orderEndpoint: process.env.NEXT_PUBLIC_ORDER_ENDPOINT || "",
   metaPixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID || "",
   tiktokPixelId: process.env.NEXT_PUBLIC_TIKTOK_PIXEL_ID || "",

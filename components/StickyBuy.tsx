@@ -2,8 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { Product } from "@/lib/products";
-import { formatPkr, site, waLink } from "@/lib/site";
-import { IconWhatsApp } from "./Icons";
+import { formatPkr } from "@/lib/site";
 
 /** Phone-only bar: shows after the first screen, hides while the order form is on screen. */
 export function StickyBuy({ product }: { product: Product }) {
@@ -39,16 +38,6 @@ export function StickyBuy({ product }: { product: Product }) {
       }`}
       aria-hidden={!show}
     >
-      <a
-        href={waLink(site.whatsapp, `Assalam o Alaikum, ${product.shortName} ke baare mein poochna tha.`)}
-        target="_blank"
-        rel="noopener noreferrer"
-        tabIndex={show ? 0 : -1}
-        aria-label="Ask on WhatsApp"
-        className="grid h-14 w-14 shrink-0 cursor-pointer place-items-center rounded-full bg-leaf text-white"
-      >
-        <IconWhatsApp className="h-6 w-6" />
-      </a>
       <a
         href="#order"
         tabIndex={show ? 0 : -1}

@@ -32,9 +32,11 @@ const config: Config = {
         shine: { from: { backgroundPosition: "200% 0" }, to: { backgroundPosition: "-200% 0" } },
         pulseDot: { "0%,100%": { opacity: "1" }, "50%": { opacity: ".35" } },
         float: { "0%,100%": { transform: "translateY(0)" }, "50%": { transform: "translateY(-8px)" } },
+        halo: { "0%": { transform: "scale(1)", opacity: ".7" }, "100%": { transform: "scale(1.7)", opacity: "0" } },
       },
       animation: {
         rise: "rise .7s cubic-bezier(.2,.7,.2,1) both",
+        halo: "halo 2.2s cubic-bezier(0,0,.2,1) 1.2s 5 both",
         marquee: "marquee 38s linear infinite",
         shine: "shine 6s linear infinite",
         pulseDot: "pulseDot 1.6s ease-in-out infinite",
