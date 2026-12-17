@@ -8,8 +8,8 @@ export const site = {
   metaPixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID || "",
   tiktokPixelId: process.env.NEXT_PUBLIC_TIKTOK_PIXEL_ID || "",
   gaId: process.env.NEXT_PUBLIC_GA_ID || "",
-  deliveryFee: 200,
-  freeDeliveryFrom: 3499,
+  deliveryFee: 0, // free delivery on every order, all over Pakistan
+  freeDeliveryFrom: 0,
   deliveryDays: "2–5 working days",
   currency: "PKR" as const,
 };

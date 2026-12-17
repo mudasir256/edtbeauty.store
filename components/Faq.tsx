@@ -12,7 +12,7 @@ export const faq = [
   },
   {
     q: "Delivery kitne din mein hogi aur kitni charges hain?",
-    a: `Aam taur par ${site.deliveryDays}. Delivery Rs ${site.deliveryFee} hai, aur Rs ${site.freeDeliveryFrom.toLocaleString("en-PK")} se upar ke order par free.`,
+    a: `Aam taur par ${site.deliveryDays}. Delivery bilkul free hai, poore Pakistan mein.`,
   },
   {
     q: "Kya ye products original hain?",

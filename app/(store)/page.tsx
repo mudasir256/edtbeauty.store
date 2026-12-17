@@ -55,7 +55,7 @@ export default function HomePage() {
               From <span className="font-semibold text-ink">{formatPkr(from.price)}</span>
               <span className="ml-2 line-through">{formatPkr(from.compareAt)}</span>
               <span className="mx-2 text-gold">✦</span>
-              Free delivery on the 3-jar set
+              Free delivery all over Pakistan
             </p>
           </div>
 

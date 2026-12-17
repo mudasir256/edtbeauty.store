@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { heroProduct, products } from "@/lib/products";
 import { MobileMenu } from "./MobileMenu";
-import { formatPkr, site } from "@/lib/site";
+import { formatPkr } from "@/lib/site";
 
 const notes = [
   "Cash on delivery all over Pakistan",
-  `Free delivery on orders over ${formatPkr(site.freeDeliveryFrom)}`,
+  "Free delivery all over Pakistan",
   "Every order confirmed on WhatsApp",
   "From Edit Beauty Dubai — now in Pakistan",
 ];

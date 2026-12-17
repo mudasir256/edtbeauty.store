@@ -41,7 +41,7 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5 leading-relaxed text-cream/75">
               <li>Cash on delivery, nationwide</li>
               <li>Delivery in {site.deliveryDays}</li>
-              <li>Rs {site.deliveryFee} delivery · free over Rs {site.freeDeliveryFrom.toLocaleString("en-PK")}</li>
+              <li>Free delivery all over Pakistan</li>
               <li>7-day returns on unopened, sealed items</li>
             </ul>
           </div>

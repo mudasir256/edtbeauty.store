@@ -34,17 +34,17 @@ var CATALOG = {
       "1": {
         "label": "1 Jar",
         "qty": 1,
-        "price": 1499
+        "price": 2250
       },
       "2": {
         "label": "2 Jars",
         "qty": 2,
-        "price": 2599
+        "price": 4250
       },
       "3": {
         "label": "3 Jars",
         "qty": 3,
-        "price": 3499
+        "price": 5999
       }
     }
   },
@@ -139,8 +139,8 @@ var CATALOG = {
     }
   }
 };
-var DELIVERY_FEE = 200;
-var FREE_DELIVERY_FROM = 3499;
+var DELIVERY_FEE = 0;
+var FREE_DELIVERY_FROM = 0;
 // @@CATALOG_END
 // ---------------------------------------------------------------------------
 

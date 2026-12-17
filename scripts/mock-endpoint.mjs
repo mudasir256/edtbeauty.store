@@ -68,20 +68,20 @@ vm.runInContext(readFileSync(new URL("../sheets/Code.gs", import.meta.url), "utf
 // Demo rows so the admin is not empty locally (never sent anywhere).
 const demo = [
   ["Ayesha", "Lahore", "Delivered", "TikTok", "2 Jars", 2, 2599],
-  ["Sana", "Karachi", "Dispatched", "Facebook", "1 Jar", 1, 1499],
-  ["Hira", "Islamabad", "Confirmed", "Instagram", "3 Jars", 3, 3499],
-  ["Maham", "Multan", "Returned", "TikTok", "1 Jar", 1, 1499],
+  ["Sana", "Karachi", "Dispatched", "Facebook", "1 Jar", 1, 2250],
+  ["Hira", "Islamabad", "Confirmed", "Instagram", "3 Jars", 3, 5999],
+  ["Maham", "Multan", "Returned", "TikTok", "1 Jar", 1, 2250],
   ["Iqra", "Faisalabad", "Cancelled", "Direct", "2 Jars", 2, 2599],
   ["Zara", "Rawalpindi", "Delivered", "Facebook", "2 Jars", 2, 2599],
-  ["Noor", "Peshawar", "Confirmed", "TikTok", "1 Jar", 1, 1499],
-  ["Mahnoor", "Lahore", "New", "Instagram", "3 Jars", 3, 3499],
+  ["Noor", "Peshawar", "Confirmed", "TikTok", "1 Jar", 1, 2250],
+  ["Mahnoor", "Lahore", "New", "Instagram", "3 Jars", 3, 5999],
   ["Fiza", "Sialkot", "New", "TikTok", "2 Jars", 2, 2599],
 ];
 let no = 10000;
 const now = Date.now();
 demo.forEach(([name, city, status, source, pkg, qty, price], i) => {
   const placed = new Date(now - (demo.length - i) * 3.7 * 3600 * 1000);
-  const delivery = price >= 3499 ? 0 : 200;
+  const delivery = 0; // free delivery everywhere
   no++;
   rows.push([
     "EB-" + no, placed, status, name + " (demo)", "'0300" + String(1000000 + i * 1371).slice(0, 7),

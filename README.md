@@ -123,7 +123,7 @@ npm run sync:sheets
 
 This copies the price table into `sheets/Code.gs`. Paste the new `Code.gs` into Apps Script and deploy a new
 version. **The script charges its own prices, not the browser's**, so a visitor cannot change a total.
-Delivery is Rs 200, free from Rs 3,499 (`lib/site.ts`).
+Delivery is free on every order, all over Pakistan (`deliveryFee: 0` in `lib/site.ts`).
 
 Product photos are in `public/products/<product>/<n>-640.webp` and `-1200.webp`.
 
