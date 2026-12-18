@@ -14,6 +14,14 @@ export const site = {
   currency: "PKR" as const,
 };
 
+/** Official social profiles: footer, phone menu and Google's business data (sameAs). */
+export const socials = [
+  { name: "Instagram", handle: "@edit_beauty_pk", url: "https://www.instagram.com/edit_beauty_pk/" },
+  { name: "TikTok", handle: "@edit.beauty6", url: "https://www.tiktok.com/@edit.beauty6" },
+  { name: "Facebook", handle: "Edit Beauty", url: "https://www.facebook.com/profile.php?id=61597954641185" },
+] as const;
+export type SocialName = (typeof socials)[number]["name"];
+
 export const cities = [
   "Karachi",
   "Lahore",

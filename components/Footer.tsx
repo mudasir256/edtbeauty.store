@@ -2,6 +2,7 @@ import Link from "next/link";
 import { products } from "@/lib/products";
 import { site, waLink } from "@/lib/site";
 import { IconWhatsApp } from "./Icons";
+import { SocialLinks } from "./SocialLinks";
 
 export function Footer() {
   return (
@@ -21,6 +22,10 @@ export function Footer() {
             <span className="text-xs">✦</span>
           </div>
           <p className="mt-4 font-serif text-xl italic text-gold-soft">{site.tagline}</p>
+          <div className="mt-7 flex flex-col items-center gap-3">
+            <p className="text-[10px] uppercase tracking-[0.3em] text-cream/55">Follow the ritual</p>
+            <SocialLinks tone="dark" />
+          </div>
         </div>
 
         <div className="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-white/10 pt-10 text-[13px] sm:mt-14 sm:grid-cols-3 sm:text-sm">

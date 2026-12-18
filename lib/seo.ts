@@ -3,7 +3,7 @@
  * no ratings or reviews until real ones exist (see `reviews` in lib/products.ts).
  */
 import { img, type Product } from "./products";
-import { site } from "./site";
+import { site, socials } from "./site";
 
 const abs = (path: string) => new URL(path, site.url).toString();
 export const productUrl = (p: Product) => `/products/${p.slug}/`;
@@ -27,7 +27,7 @@ const organization = {
   name: "Edit Beauty Pakistan",
   url: `${site.url}/`,
   logo: abs("/brand/logo.png"),
-  sameAs: ["https://edtbeauty.com"],
+  sameAs: ["https://edtbeauty.com", ...socials.map((s) => s.url)],
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "customer service",

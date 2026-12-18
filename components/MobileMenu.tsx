@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { site, waLink } from "@/lib/site";
 import { IconCash, IconTruck, IconWhatsApp, IconX } from "./Icons";
+import { SocialLinks } from "./SocialLinks";
 
 export type MenuItem = { slug: string; name: string; image: string; price: string; tag: string };
 
@@ -158,6 +159,10 @@ export function MobileMenu({ items }: { items: MenuItem[] }) {
                   >
                     <IconWhatsApp className="h-5 w-5" /> Chat on WhatsApp
                   </a>
+                  <div className="flex items-center justify-between pt-1">
+                    <p className="text-[11px] uppercase tracking-[0.22em] text-stone">Follow us</p>
+                    <SocialLinks tone="light" tabIndex={open ? 0 : -1} />
+                  </div>
                 </div>
               </nav>
             </div>,
