@@ -105,7 +105,7 @@ Google Sheet before ad spend grows.
 - Live list, refreshes every 30 s. A new order plays a chime, shows a "new" tag and updates the tab title.
   Click **Alerts** once to also get desktop notifications.
 - Search by name, phone, order ID, city or tracking. Filter by status, date range and ad source.
-- One click per step: **Confirm → Dispatch → Delivered**. The WhatsApp button opens a ready Roman-Urdu
+- One click per step: **Confirm → Dispatch → Delivered**. The WhatsApp button opens a ready English
   confirmation (or tracking) message to the customer.
 - Order drawer: call, copy a packing slip, set courier + tracking, add notes, set any status.
 - **CSV** downloads the filtered list (opens in Excel).
@@ -147,10 +147,27 @@ Product photos are in `public/products/<product>/<n>-640.webp` and `-1200.webp`.
 - The source (TikTok / Facebook / Instagram / Google / Direct) and `utm_campaign` are saved with every order.
   Use links like `https://edtbeauty.store/?utm_source=tiktok&utm_campaign=gluta_nov`.
 
+## Reviews
+
+Add customer reviews in **`lib/reviews.ts`**. It has one list per product, with an example line to copy:
+
+```ts
+"glutawhite-advance-night-cream": [
+  { name: "Customer name", city: "Lahore", text: "What they wrote.", rating: 5, photo: "/reviews/ayesha-1.jpg", date: "2026-12-19" },
+],
+```
+
+- `name`, `city`, `text` are required; `rating` (1–5) defaults to 5; `photo`, `date` and `source` are optional.
+- Put photos in `public/reviews/` (jpg, png or webp, ideally under 300 KB) and refer to them as `/reviews/<file>`.
+- The reviews section (above the FAQ, on the homepage for GlutaWhite and on each product page) appears by itself
+  once a product has a review. The average rating is also sent to Google for star ratings in search.
+- Then publish (`npm run build` and `npx wrangler deploy`). Stop `npm run dev` first, or build in a copy: both
+  use the `.next` folder, and building while dev runs breaks the dev server until it restarts.
+- Only real reviews from real buyers, with their permission to show their name and photo.
+
 ## Before you run ads
 
-- Add **real** customer reviews to `reviews: []` in `lib/products.ts` (with permission). The reviews section stays
-  hidden until you do.
+- Add **real** customer reviews in `lib/reviews.ts` (with permission). The reviews section stays hidden until you do.
 - Meta and TikTok often reject ads whose landing page shows before/after photos or weight-loss claims. The gallery
   keeps the Dubai images (GlutaWhite image 6, NICONI images 4–5, the Rubina image); move them out of `images` for
   products you advertise if an ad is rejected.

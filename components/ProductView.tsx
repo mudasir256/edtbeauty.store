@@ -4,7 +4,8 @@ import { formatPkr, site } from "@/lib/site";
 import { Faq } from "./Faq";
 import { DeliveryEstimate } from "./DeliveryEstimate";
 import { Gallery } from "./Gallery";
-import { IconCash, IconChat, IconCheck, IconShield, IconStar, IconTruck } from "./Icons";
+import { IconCash, IconChat, IconCheck, IconShield, IconTruck } from "./Icons";
+import { Reviews } from "./Reviews";
 import { OrderForm } from "./OrderForm";
 import { ProductCard } from "./ProductCard";
 import { StickyBuy } from "./StickyBuy";
@@ -131,28 +132,7 @@ export function ProductView({ product }: { product: Product }) {
         ) : null}
       </section>
 
-      {product.reviews.length ? (
-        <section className="bg-cream py-20">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <h2 className="text-center font-display text-4xl">From our customers</h2>
-            <div className="mt-10 grid gap-4 md:grid-cols-3">
-              {product.reviews.map((r) => (
-                <blockquote key={r.name + r.text} className="rounded-3xl bg-white p-7 shadow-card">
-                  <div className="flex gap-0.5 text-gold">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <IconStar key={i} className="h-4 w-4" />
-                    ))}
-                  </div>
-                  <p className="mt-4 font-serif text-xl italic leading-snug">“{r.text}”</p>
-                  <footer className="mt-5 text-xs uppercase tracking-[0.18em] text-stone">
-                    {r.name} · {r.city}
-                  </footer>
-                </blockquote>
-              ))}
-            </div>
-          </div>
-        </section>
-      ) : null}
+      <Reviews product={product} />
 
       <Faq />
 

@@ -206,14 +206,14 @@ function placeOrder_(b) {
   var city = clean_(b.city, 60);
   var address = clean_(b.address, 400);
   var note = clean_(b.note, 300);
-  if (name.length < 3) return { ok: false, error: "Apna poora naam likhein." };
-  if (!phone) return { ok: false, error: "Phone number 03XXXXXXXXX format mein likhein." };
-  if (city.length < 2) return { ok: false, error: "City likhein." };
-  if (address.length < 10) return { ok: false, error: "Mukammal address likhein (house, street, area)." };
+  if (name.length < 3) return { ok: false, error: "Please enter your full name." };
+  if (!phone) return { ok: false, error: "Please enter your phone number as 03XXXXXXXXX." };
+  if (city.length < 2) return { ok: false, error: "Please enter your city." };
+  if (address.length < 10) return { ok: false, error: "Please enter your full address (house, street, area)." };
 
   var product = CATALOG[b.sku];
   var pkg = product && product.packages[String(b.pkg)];
-  if (!pkg) return { ok: false, error: "Ye package ab available nahi. Page refresh karein." };
+  if (!pkg) return { ok: false, error: "This package is no longer available. Please refresh the page." };
   var subtotal = pkg.price;
   var delivery = subtotal >= FREE_DELIVERY_FROM ? 0 : DELIVERY_FEE;
   var total = subtotal + delivery;
@@ -231,7 +231,7 @@ function placeOrder_(b) {
 
   var now = new Date();
   var lock = LockService.getScriptLock();
-  if (!lock.tryLock(28000)) return { ok: false, error: "Bohat zyada orders aa rahe hain. 10 second baad dobara try karein." };
+  if (!lock.tryLock(28000)) return { ok: false, error: "Too many orders right now. Please try again in 10 seconds." };
   var orderId;
   try {
     var props = PropertiesService.getScriptProperties();

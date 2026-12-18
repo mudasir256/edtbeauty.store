@@ -121,26 +121,26 @@ export function ago(iso: string, now = Date.now()) {
 
 export function confirmMessage(o: Order) {
   return [
-    `Assalam o Alaikum ${o.name.split(" ")[0]}! 🌸`,
-    `Edit Beauty se aapka order *${o.id}* mil gaya hai:`,
+    `Hello ${o.name.split(" ")[0]}! 🌸`,
+    `We have received your Edit Beauty order *${o.id}*:`,
     ``,
     `• ${o.product} — ${o.pkg}`,
     `• Cash on Delivery: *Rs ${o.total.toLocaleString("en-PK")}*`,
     `• Address: ${o.address}, ${o.city}`,
     ``,
-    `Order confirm karne ke liye *YES* reply karein. Shukriya!`,
+    `Please reply *YES* to confirm your order. Thank you!`,
   ].join("\n");
 }
 
 export function dispatchMessage(o: Order) {
   return [
-    `Assalam o Alaikum ${o.name.split(" ")[0]}! 📦`,
-    `Aapka Edit Beauty order *${o.id}* dispatch ho gaya hai.`,
+    `Hello ${o.name.split(" ")[0]}! 📦`,
+    `Your Edit Beauty order *${o.id}* has been dispatched.`,
     o.courier ? `Courier: ${o.courier}` : "",
     o.tracking ? `Tracking: ${o.tracking}` : "",
     `COD amount: Rs ${o.total.toLocaleString("en-PK")}`,
     ``,
-    `Parcel 2–5 working days mein pohnch jayega. Shukriya!`,
+    `Your parcel will arrive in 2–5 working days. Thank you!`,
   ]
     .filter((l, i, a) => l !== "" || a[i - 1] !== "")
     .join("\n");

@@ -36,7 +36,7 @@ export default {
         return await handleOrder(req, env, ctx);
       } catch (err) {
         console.error("order failed", err);
-        return json({ ok: false, error: "Order abhi save nahi ho saka. Dobara try karein." }, 500);
+        return json({ ok: false, error: "We couldn't save your order right now. Please try again." }, 500);
       }
     }
     return env.ASSETS.fetch(req);
@@ -57,7 +57,7 @@ async function handleOrder(req: Request, env: Env, ctx: Ctx) {
 
   // The admin panel (login/list/update) needs the Google Sheet backend, which is not connected yet.
   if (b.action && b.action !== "order")
-    return json({ ok: false, error: "Admin panel Google Sheet ke baad chalega. Abhi orders email par aa rahe hain." });
+    return json({ ok: false, error: "The admin panel works once the Google Sheet is connected. Orders arrive by email for now." });
 
   // Honeypot: real people never see or fill the "website" field.
   if (str(b.website, 200)) return json({ ok: true, orderId: "EB-0", spam: true });
@@ -75,16 +75,16 @@ async function handleOrder(req: Request, env: Env, ctx: Ctx) {
   const address = str(b.address, 400);
   const note = str(b.note, 300);
   const email = str(b.email, 120).toLowerCase();
-  if (name.length < 3) return json({ ok: false, error: "Apna poora naam likhein." });
-  if (!phone) return json({ ok: false, error: "Phone number 03XXXXXXXXX format mein likhein." });
-  if (city.length < 2) return json({ ok: false, error: "City likhein." });
-  if (address.length < 10) return json({ ok: false, error: "Mukammal address likhein (house, street, area)." });
+  if (name.length < 3) return json({ ok: false, error: "Please enter your full name." });
+  if (!phone) return json({ ok: false, error: "Please enter your phone number as 03XXXXXXXXX." });
+  if (city.length < 2) return json({ ok: false, error: "Please enter your city." });
+  if (address.length < 10) return json({ ok: false, error: "Please enter your full address (house, street, area)." });
   if (email && !/^[^\s@<>()",;]+@[^\s@<>()",;]+\.[a-z]{2,}$/i.test(email))
-    return json({ ok: false, error: "Email sahi likhein, ya khali chhor dein." });
+    return json({ ok: false, error: "Please enter a valid email, or leave it blank." });
 
   const product = products.find((p) => p.slug === str(b.sku, 80));
   const pkg = product?.packages.find((p) => p.id === str(b.pkg, 40));
-  if (!product || !pkg) return json({ ok: false, error: "Ye package ab available nahi. Page refresh karein." });
+  if (!product || !pkg) return json({ ok: false, error: "This package is no longer available. Please refresh the page." });
   const subtotal = pkg.price;
   const delivery = deliveryFor(subtotal);
   const total = subtotal + delivery;
@@ -99,7 +99,7 @@ async function handleOrder(req: Request, env: Env, ctx: Ctx) {
 
   if (!env.RESEND_API_KEY) {
     console.error("RESEND_API_KEY is not set");
-    return json({ ok: false, error: "Online order abhi band hai. WhatsApp par order kar dein." });
+    return json({ ok: false, error: "Online ordering is closed right now. Please order on WhatsApp." });
   }
 
   const now = new Date();
@@ -143,7 +143,7 @@ async function handleOrder(req: Request, env: Env, ctx: Ctx) {
   });
   if (!shop.ok) {
     console.error("shop email failed", shop.status, shop.body);
-    return json({ ok: false, error: "Order abhi save nahi ho saka. Dobara try karein." });
+    return json({ ok: false, error: "We couldn't save your order right now. Please try again." });
   }
 
   if (key) await cache.put(`key/${key}`, orderId);
@@ -290,7 +290,7 @@ function rows(items: [string, string][]) {
 
 function shopEmailHtml(o: Order) {
   const wa = `https://wa.me/${waNumber(o.phone)}?text=${encodeURIComponent(
-    `Assalam o Alaikum ${o.name}, Edit Beauty se. Aapka order ${o.id} (${o.product} — ${o.pkg}, ${formatPkr(o.total)} COD) confirm karna tha. Address: ${o.address}, ${o.city}. Kya ye sahi hai?`,
+    `Hello ${o.name}, this is Edit Beauty. We would like to confirm your order ${o.id} (${o.product} — ${o.pkg}, ${formatPkr(o.total)} COD). Address: ${o.address}, ${o.city}. Is this correct?`,
   )}`;
   const body = `
 <p style="margin:0 0 4px;font-family:Arial,sans-serif;font-size:11px;letter-spacing:2px;color:${GOLD}">NEW ORDER${o.check ? " · PLEASE CHECK (form filled very fast)" : ""}</p>
@@ -352,10 +352,9 @@ function customerEmailHtml(o: Order) {
   const first = o.name.split(" ")[0];
   const body = `
 <p style="margin:0 0 4px;font-family:Arial,sans-serif;font-size:11px;letter-spacing:2px;color:${GOLD}">ORDER RECEIVED</p>
-<h1 style="margin:0;font-size:28px;font-weight:normal">Shukriya, <em style="color:${GOLD}">${esc(first)}</em>!</h1>
+<h1 style="margin:0;font-size:28px;font-weight:normal">Thank you, <em style="color:${GOLD}">${esc(first)}</em>!</h1>
 <p style="margin:12px 0 22px;font-family:Arial,sans-serif;font-size:14px;line-height:1.6;color:${STONE}">
-We have received your cash on delivery order. Our team will call or WhatsApp you shortly to confirm it, then your parcel is on its way.<br>
-<span style="font-style:italic">Aapka order mil gaya hai. Hum jald WhatsApp ya call par confirm karenge.</span></p>
+We have received your cash on delivery order. Our team will call or WhatsApp you shortly to confirm it, then your parcel is on its way.</p>
 <div style="background:${CREAM};border-radius:14px;padding:16px 18px">
 ${rows([
   ["Order", `<strong>${esc(o.id)}</strong>`],
@@ -378,10 +377,9 @@ ${rows([
 
 function customerEmailText(o: Order) {
   return [
-    `Shukriya, ${o.name.split(" ")[0]}!`,
+    `Thank you, ${o.name.split(" ")[0]}!`,
     "",
     "We have received your cash on delivery order. Our team will call or WhatsApp you shortly to confirm it.",
-    "Aapka order mil gaya hai. Hum jald WhatsApp ya call par confirm karenge.",
     "",
     `Order: ${o.id}`,
     `Product: ${o.product} · ${o.pkg}`,

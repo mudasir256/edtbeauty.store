@@ -1,6 +1,6 @@
 /**
  * Search-engine data for Google (schema.org JSON-LD). Only facts the site already states:
- * no ratings or reviews until real ones exist (see `reviews` in lib/products.ts).
+ * ratings and reviews appear only from real ones in `reviews` (lib/products.ts).
  */
 import { img, type Product } from "./products";
 import { site, socials } from "./site";
@@ -68,6 +68,8 @@ const shipping = {
 export function productLd(p: Product) {
   const url = abs(productUrl(p));
   const prices = p.packages.map((x) => x.price);
+  // Google star ratings use confirmed buyers only (Google's review-snippet rules).
+  const rated = p.reviews.filter((r) => r.verified);
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -81,6 +83,22 @@ export function productLd(p: Product) {
         category: p.category,
         brand: { "@type": "Brand", name: p.vendor },
         url,
+        ...(rated.length
+          ? {
+              aggregateRating: {
+                "@type": "AggregateRating",
+                ratingValue: (rated.reduce((s, r) => s + (r.rating ?? 5), 0) / rated.length).toFixed(1),
+                reviewCount: rated.length,
+              },
+              review: rated.slice(0, 10).map((r) => ({
+                "@type": "Review",
+                author: { "@type": "Person", name: r.name },
+                reviewBody: r.text,
+                reviewRating: { "@type": "Rating", ratingValue: r.rating ?? 5, bestRating: 5 },
+                ...(r.date ? { datePublished: r.date } : {}),
+              })),
+            }
+          : {}),
         offers: {
           "@type": "AggregateOffer",
           priceCurrency: site.currency,

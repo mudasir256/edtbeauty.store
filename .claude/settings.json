@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "ClaudeInChromeDomain(dash.cloudflare.com)",
+      "mcp__claude-in-chrome__tabs_create_mcp",
+      "ClaudeInChromeDomain(edtbeauty-store.edtbeauty-store.workers.dev)",
+      "ClaudeInChromeDomain(edtbeauty.store)",
+      "ClaudeInChromeDomain(resend.com)"
+    ]
+  }
+}

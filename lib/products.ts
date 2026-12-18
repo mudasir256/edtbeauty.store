@@ -6,6 +6,7 @@
  * It copies the price table into sheets/Code.gs, so Apps Script can check
  * every order total on the server (a visitor cannot change the price).
  */
+import { customerReviews } from "./reviews.ts";
 
 export type Package = {
   id: string;
@@ -25,7 +26,21 @@ export const categories: { id: Category; label: string; blurb: string; image: st
   { id: "Wellness", label: "Wellness", blurb: "Herbal daily formula", image: "/products/rubina/1" },
 ];
 
-export type Review = { name: string; city: string; text: string };
+export type Review = {
+  name: string;
+  city: string;
+  text: string;
+  /** 1–5 as the customer gave it. Default 5. */
+  rating?: number;
+  /** Customer photo in public/reviews/, e.g. "/reviews/gluta-ayesha.webp". Only with the customer's permission. */
+  photo?: string;
+  /** When it was written, e.g. "2026-11-02". */
+  date?: string;
+  /** Where it came from, e.g. "Dubai store" for a review imported from edtbeauty.com. */
+  source?: string;
+  /** true only for a confirmed buyer (e.g. matched to a delivered order). Shows the "Verified buyer" tag. */
+  verified?: boolean;
+};
 
 export type Product = {
   slug: string;
@@ -46,8 +61,8 @@ export type Product = {
   howTo: string[];
   packages: Package[];
   /**
-   * Only real reviews from real customers (with their permission).
-   * The reviews section stays hidden while this is empty.
+   * Add reviews in lib/reviews.ts, not here. Only real reviews from real customers (with their permission).
+   * The reviews section stays hidden while a product has none.
    */
   reviews: Review[];
   disclaimer?: string;
@@ -393,6 +408,9 @@ export const products: Product[] = [
       "Food supplement, not a medicine. Not for pregnant or breastfeeding women or anyone under 18. Ask your doctor before use if you have a medical condition or take medication. Results depend on diet and activity.",
   },
 ];
+
+// Reviews you add in lib/reviews.ts are attached to their product here.
+for (const p of products) p.reviews = [...p.reviews, ...(customerReviews[p.slug] ?? [])];
 
 export const heroProduct = products.find((p) => p.hero)!;
 

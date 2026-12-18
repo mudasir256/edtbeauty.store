@@ -69,11 +69,11 @@ export function OrderForm({ product, compact = false }: { product: Product; comp
 
   function validate(): Errors {
     const e: Errors = {};
-    if (name.trim().length < 3) e.name = "Apna poora naam likhein.";
-    if (!normalizePhone(phone)) e.phone = "Sahi mobile number likhein, jaise 0300 1234567.";
-    if (email.trim() && !EMAIL_RE.test(email.trim())) e.email = "Email sahi likhein, ya khali chhor dein.";
-    if (city.trim().length < 2) e.city = "City select ya type karein.";
-    if (address.trim().length < 10) e.address = "Ghar no., gali aur area likhein taake rider aasani se pohnche.";
+    if (name.trim().length < 3) e.name = "Please enter your full name.";
+    if (!normalizePhone(phone)) e.phone = "Please enter a valid mobile number, e.g. 0300 1234567.";
+    if (email.trim() && !EMAIL_RE.test(email.trim())) e.email = "Please enter a valid email, or leave it blank.";
+    if (city.trim().length < 2) e.city = "Please select or type your city.";
+    if (address.trim().length < 10) e.address = "Please enter house no., street and area so the rider can find you easily.";
     return e;
   }
 
@@ -89,7 +89,7 @@ export function OrderForm({ product, compact = false }: { product: Product; comp
       return;
     }
     if (!site.orderEndpoint) {
-      setFailure("Online order abhi band hai. Neeche WhatsApp button se order kar dein.");
+      setFailure("Online ordering is closed right now. Please order using the WhatsApp button below.");
       return;
     }
 
@@ -113,7 +113,7 @@ export function OrderForm({ product, compact = false }: { product: Product; comp
     };
 
     setBusy(true);
-    let lastErr = "Order save nahi ho saka. Internet check karke dobara try karein.";
+    let lastErr = "We couldn't save your order. Please check your internet and try again.";
     for (let i = 0; i < 4; i++) {
       setAttempt(i);
       const ctrl = new AbortController();
@@ -184,7 +184,7 @@ export function OrderForm({ product, compact = false }: { product: Product; comp
       <div className="text-center">
         <p className="eyebrow">Cash on delivery</p>
         <h2 className="mt-2 font-display text-3xl sm:text-[34px]">Place your order</h2>
-        <p className="mt-2 text-sm text-stone">Paise parcel milne par dein. Hum WhatsApp par confirm karte hain.</p>
+        <p className="mt-2 text-sm text-stone">Pay when your parcel arrives. We confirm every order on WhatsApp.</p>
       </div>
 
       <fieldset className="mt-6">
@@ -247,7 +247,7 @@ export function OrderForm({ product, compact = false }: { product: Product; comp
             id="f-name"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Aapka naam"
+            placeholder="Your name"
             className="input"
             autoComplete="name"
             aria-invalid={!!errors.name}
@@ -275,7 +275,7 @@ export function OrderForm({ product, compact = false }: { product: Product; comp
             id="f-email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="aap@example.com"
+            placeholder="you@example.com"
             type="email"
             inputMode="email"
             className="input"
@@ -358,7 +358,7 @@ export function OrderForm({ product, compact = false }: { product: Product; comp
             rel="noopener noreferrer"
             className="mt-2 flex cursor-pointer items-center gap-2 font-medium text-leaf underline"
           >
-            <IconWhatsApp className="h-4 w-4" /> Isi detail ke saath WhatsApp par order bhej dein
+            <IconWhatsApp className="h-4 w-4" /> Send this order on WhatsApp instead
           </a>
         </div>
       ) : null}

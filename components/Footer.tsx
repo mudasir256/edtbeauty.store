@@ -56,7 +56,7 @@ export function Footer() {
               Questions about your skin, an order or delivery? Message us — a real person replies.
             </p>
             <a
-              href={waLink(site.whatsapp, "Assalam o Alaikum, Edit Beauty ke baare mein poochna tha.")}
+              href={waLink(site.whatsapp, "Hello, I have a question about Edit Beauty.")}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-5 inline-flex cursor-pointer items-center gap-2 rounded-full bg-leaf px-5 py-3 text-white transition hover:bg-leaf-dark"

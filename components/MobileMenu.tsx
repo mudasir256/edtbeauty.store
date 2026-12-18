@@ -151,7 +151,7 @@ export function MobileMenu({ items }: { items: MenuItem[] }) {
                     <IconTruck className="h-4 w-4 text-gold-deep" /> {site.deliveryDays}
                   </p>
                   <a
-                    href={waLink(site.whatsapp, "Assalam o Alaikum, Edit Beauty ke baare mein poochna tha.")}
+                    href={waLink(site.whatsapp, "Hello, I have a question about Edit Beauty.")}
                     target="_blank"
                     rel="noopener noreferrer"
                     tabIndex={open ? 0 : -1}

@@ -10,7 +10,7 @@ export function WhatsAppFloat() {
   return (
     <a
       data-wa-float
-      href={waLink(site.whatsapp, "Assalam o Alaikum, mujhe order ke baare mein madad chahiye.")}
+      href={waLink(site.whatsapp, "Hello, I need help with an order.")}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"

@@ -4,6 +4,7 @@ import { IconArrow, IconCash, IconLeaf, IconMoon, IconShield, IconSparkle, IconT
 import { OrderForm } from "@/components/OrderForm";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductImage } from "@/components/ProductImage";
+import { Reviews } from "@/components/Reviews";
 import { StickyBuy } from "@/components/StickyBuy";
 import { categories, heroProduct, products } from "@/lib/products";
 import { formatPkr, site } from "@/lib/site";
@@ -346,6 +347,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      <Reviews product={p} />
       <Faq />
       <StickyBuy product={p} />
     </>

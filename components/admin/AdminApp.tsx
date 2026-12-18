@@ -84,7 +84,7 @@ function Login({ onDone }: { onDone: (pw: string, remember: boolean) => void }) 
       await call("login", pw);
       onDone(pw, remember);
     } catch (err) {
-      setError(err instanceof AuthError ? "Password galat hai." : (err as Error).message);
+      setError(err instanceof AuthError ? "Wrong password." : (err as Error).message);
     } finally {
       setBusy(false);
     }
@@ -119,7 +119,7 @@ function Login({ onDone }: { onDone: (pw: string, remember: boolean) => void }) 
             onChange={(e) => setRemember(e.target.checked)}
             className="h-4 w-4 accent-[#16140F]"
           />
-          Is device par signed in rakhein
+          Keep me signed in on this device
         </label>
         {error ? (
           <p role="alert" className="mt-4 rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700">
@@ -134,7 +134,7 @@ function Login({ onDone }: { onDone: (pw: string, remember: boolean) => void }) 
         </button>
         {!site.orderEndpoint ? (
           <p className="mt-4 text-center text-xs text-red-700">
-            NEXT_PUBLIC_ORDER_ENDPOINT set nahi hai.
+            NEXT_PUBLIC_ORDER_ENDPOINT is not set.
           </p>
         ) : null}
       </form>

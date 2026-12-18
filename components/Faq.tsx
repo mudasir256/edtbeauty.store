@@ -3,28 +3,28 @@ import { IconPlus } from "./Icons";
 
 export const faq = [
   {
-    q: "Order kaise karun?",
-    a: "Package chunein, naam, mobile number aur address likhein aur “Confirm order” dabayein. Bas — koi account ya card nahi chahiye. Hum WhatsApp par confirm karte hain.",
+    q: "How do I place an order?",
+    a: "Choose a package, enter your name, mobile number and address, and tap “Confirm order”. That’s it — no account or card needed. We confirm every order on WhatsApp.",
   },
   {
-    q: "Kya Cash on Delivery hai?",
-    a: "Ji haan, poore Pakistan mein. Parcel milne par rider ko paise dein.",
+    q: "Is Cash on Delivery available?",
+    a: "Yes, all over Pakistan. Pay the rider in cash when your parcel arrives.",
   },
   {
-    q: "Delivery kitne din mein hogi aur kitni charges hain?",
-    a: `Aam taur par ${site.deliveryDays}. Delivery bilkul free hai, poore Pakistan mein.`,
+    q: "How long does delivery take, and what does it cost?",
+    a: `Usually ${site.deliveryDays}. Delivery is completely free, all over Pakistan.`,
   },
   {
-    q: "Kya ye products original hain?",
-    a: "Ye wahi Edit Beauty range hai jo hamare Dubai store par bikti hai, sealed packing mein.",
+    q: "Are these products original?",
+    a: "Yes. It is the same Edit Beauty range sold in our Dubai store, delivered in sealed packaging.",
   },
   {
-    q: "Sensitive skin par use kar sakti hoon?",
-    a: "Har skin alag hoti hai. Pehli dafa use se 24 ghante pehle kalai ke andar thori si laga kar patch-test karein. Irritation ho to use band kar dein.",
+    q: "Can I use it on sensitive skin?",
+    a: "Every skin is different. Before first use, patch-test a little on the inside of your wrist 24 hours ahead. Stop using it if irritation occurs.",
   },
   {
-    q: "Order ke baad koi sawal ho to?",
-    a: "WhatsApp par message karein — order ID bata dein, hum foran madad karenge.",
+    q: "What if I have a question after ordering?",
+    a: "Message us on WhatsApp with your order ID and we’ll help you right away.",
   },
 ];
 
@@ -32,7 +32,7 @@ export function Faq() {
   return (
     <section id="faq" className="mx-auto max-w-3xl px-4 py-20 sm:px-6 sm:py-24" data-reveal>
       <p className="eyebrow text-center">Questions</p>
-      <h2 className="mt-3 text-center font-display text-4xl sm:text-5xl">Aap ke sawal</h2>
+      <h2 className="mt-3 text-center font-display text-4xl sm:text-5xl">Your questions</h2>
       <div className="mt-12 divide-y divide-ink/10 border-y border-ink/10">
         {faq.map((item) => (
           <details key={item.q} className="group">

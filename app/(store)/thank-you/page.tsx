@@ -20,11 +20,11 @@ function ThanksInner() {
         </div>
         <p className="eyebrow mt-8">Order received</p>
         <h1 className="mt-3 font-display text-5xl">
-          Shukriya{name ? <span className="font-serif italic text-gold-deep">, {name}</span> : null}!
+          Thank you{name ? <span className="font-serif italic text-gold-deep">, {name}</span> : null}!
         </h1>
         <p className="mt-4 text-stone">
-          Aapka cash on delivery order save ho gaya hai. Hum jald WhatsApp ya call par confirm karenge, phir parcel
-          dispatch hoga.
+          Your cash on delivery order has been saved. We will confirm it shortly on WhatsApp or by call, then your parcel
+          will be dispatched.
         </p>
 
         {id ? (
@@ -62,7 +62,7 @@ function ThanksInner() {
         </ol>
 
         <a
-          href={waLink(site.whatsapp, `Assalam o Alaikum! Mera order ${id} hai, confirm karna tha.`)}
+          href={waLink(site.whatsapp, `Hello! My order ID is ${id}. I would like to confirm it.`)}
           target="_blank"
           rel="noopener noreferrer"
           className="mt-10 inline-flex h-14 cursor-pointer items-center gap-2 rounded-full bg-leaf px-8 text-[12px] font-medium uppercase tracking-[0.18em] text-white transition hover:bg-leaf-dark"
