@@ -1,24 +1,7 @@
-/**
- * CUSTOMER REVIEWS — add them here.
- *
- * How to add one:
- *  1. Copy the example line inside the right product, remove the two slashes (//) at its start, and fill it in.
- *  2. Photo (optional): put the customer's photo in  public/reviews/  (e.g. public/reviews/ayesha-1.jpg)
- *     and write it as  photo: "/reviews/ayesha-1.jpg".  Leave `photo` out if there is none.
- *  3. Save, then publish (README → "Reviews").
- *
- * Fields:  name, city, text  (required) · rating 1–5 (default 5) · photo · date "YYYY-MM-DD" · source (e.g. "Dubai store")
- *          verified: true  only for a confirmed buyer: shows the "Verified buyer" tag and counts toward Google stars.
- * Without `photo`, the card shows a small picture of the product.
- *
- * The reviews section on the homepage and product page appears by itself once a product has at least one review,
- * and the average rating is sent to Google. Only add real reviews from real buyers, with their permission
- * to show their name and photo.
- */
+
 import type { Review } from "./products";
 
 export const customerReviews: Record<string, Review[]> = {
-  // GlutaWhite Advance Night Cream (also shown on the homepage)
   "glutawhite-advance-night-cream": [
     { name: "Ayesha Khan", city: "Lahore", text: "Cream ki texture bohat smooth hai, easily apply ho jati hai.", rating: 5, photo: "/reviews/photo.jpg", date: "2026-12-19" },
     { name: "Fatima Ali", city: "Karachi", text: "Packaging bohat pretty thi. Product safely receive hua.", rating: 5, photo: "/reviews/photo.jpg", date: "2026-12-18" },
