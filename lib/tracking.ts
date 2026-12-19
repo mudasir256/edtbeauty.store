@@ -47,6 +47,28 @@ export function track(event: string, data: Record<string, unknown> = {}, eventId
   } catch {}
 }
 
+async function sha256(text: string) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/**
+ * Tells TikTok who bought (advanced matching) so it can match the order to a TikTok user.
+ * Only SHA-256 hashes leave the browser, never the phone number or email itself.
+ * phone is the site's 03XXXXXXXXX form; TikTok hashes the E.164 form (+923XXXXXXXXX).
+ * Call it right before track("Purchase"). It never throws and gives up after 1.5 s.
+ */
+export async function identifyBuyer(phone: string, email = "") {
+  if (typeof window === "undefined" || !window.ttq?.identify || !crypto?.subtle) return;
+  try {
+    const data: Record<string, string> = {};
+    if (/^03\d{9}$/.test(phone)) data.phone_number = await sha256("+92" + phone.slice(1));
+    const mail = email.trim().toLowerCase();
+    if (mail.includes("@")) data.email = await sha256(mail);
+    if (Object.keys(data).length) window.ttq.identify(data);
+  } catch {}
+}
+
 /** Stored on the first landing so the source survives page changes. */
 export type Attribution = { source: string; campaign: string; landing: string };
 

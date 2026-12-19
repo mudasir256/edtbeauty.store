@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { Product } from "@/lib/products";
 import { cities, deliveryFor, formatPkr, normalizePhone, site, waLink } from "@/lib/site";
-import { readAttribution, track } from "@/lib/tracking";
+import { readAttribution, track, identifyBuyer } from "@/lib/tracking";
 import { DeliveryEstimate } from "./DeliveryEstimate";
 import { IconCash, IconShield, IconTruck, IconWhatsApp } from "./Icons";
 
@@ -33,6 +33,7 @@ export function OrderForm({ product, compact = false }: { product: Product; comp
   const [attempt, setAttempt] = useState(0);
   const [errors, setErrors] = useState<Errors>({});
   const [failure, setFailure] = useState("");
+  const [more, setMore] = useState(false); // email + note, folded away to keep the form short
   const started = useRef(Date.now());
   const key = useRef(newKey());
   const checkoutFired = useRef(false);
@@ -85,7 +86,8 @@ export function OrderForm({ product, compact = false }: { product: Product; comp
     setErrors(e);
     if (Object.keys(e).length) {
       const first = Object.keys(e)[0];
-      document.getElementById(`f-${first}`)?.focus();
+      if (first === "email") setMore(true);
+      setTimeout(() => document.getElementById(`f-${first}`)?.focus(), 0);
       return;
     }
     if (!site.orderEndpoint) {
@@ -133,6 +135,7 @@ export function OrderForm({ product, compact = false }: { product: Product; comp
           const firedKey = `eb_purchase_${orderId}`;
           if (!data.repeat && !data.spam && !sessionStorage.getItem(firedKey)) {
             sessionStorage.setItem(firedKey, "1");
+            await Promise.race([identifyBuyer(payload.phone, payload.email), new Promise((r) => setTimeout(r, 1500))]);
             track(
               "Purchase",
               {
@@ -270,23 +273,6 @@ export function OrderForm({ product, compact = false }: { product: Product; comp
             maxLength={16}
           />
         </Field>
-        <Field id="email" label="Email (optional — for your order confirmation)" error={errors.email}>
-          <input
-            id="f-email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="you@example.com"
-            type="email"
-            inputMode="email"
-            className="input"
-            autoComplete="email"
-            autoCapitalize="off"
-            spellCheck={false}
-            aria-invalid={!!errors.email}
-            aria-describedby={errors.email ? "e-email" : undefined}
-            maxLength={120}
-          />
-        </Field>
         <Field id="city" label="City" error={errors.city}>
           <input
             id="f-city"
@@ -320,16 +306,45 @@ export function OrderForm({ product, compact = false }: { product: Product; comp
             maxLength={400}
           />
         </Field>
-        <Field id="note" label="Note (optional)">
-          <input
-            id="f-note"
-            value={note}
-            onChange={(e) => setNote(e.target.value)}
-            placeholder="e.g. call before delivery"
-            className="input"
-            maxLength={300}
-          />
-        </Field>
+        {more ? (
+          <>
+            <Field id="email" label="Email (for your order confirmation)" error={errors.email}>
+              <input
+                id="f-email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@example.com"
+                type="email"
+                inputMode="email"
+                className="input"
+                autoComplete="email"
+                autoCapitalize="off"
+                spellCheck={false}
+                aria-invalid={!!errors.email}
+                aria-describedby={errors.email ? "e-email" : undefined}
+                maxLength={120}
+              />
+            </Field>
+            <Field id="note" label="Note (optional)">
+              <input
+                id="f-note"
+                value={note}
+                onChange={(e) => setNote(e.target.value)}
+                placeholder="e.g. call before delivery"
+                className="input"
+                maxLength={300}
+              />
+            </Field>
+          </>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setMore(true)}
+            className="-mt-1 cursor-pointer justify-self-start text-[13px] text-stone underline decoration-gold underline-offset-4 hover:text-ink"
+          >
+            + Add email or delivery note (optional)
+          </button>
+        )}
         {/* Honeypot — hidden from people, bots fill it. */}
         <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
           <label>

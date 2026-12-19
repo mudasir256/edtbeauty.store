@@ -57,7 +57,12 @@ export function ProductView({ product }: { product: Product }) {
             </p>
             <DeliveryEstimate className="mt-4" />
 
-            <p className="mt-6 text-[15px] leading-relaxed text-stone">{product.description}</p>
+            {/* Ad visitors already saw the product in the video: the order form comes first, the reading after. */}
+            <div className="mt-6">
+              <OrderForm product={product} compact />
+            </div>
+
+            <p className="mt-8 text-[15px] leading-relaxed text-stone">{product.description}</p>
 
             <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
               {product.benefits.slice(0, 4).map((b) => (
@@ -67,10 +72,6 @@ export function ProductView({ product }: { product: Product }) {
                 </li>
               ))}
             </ul>
-
-            <div className="mt-8">
-              <OrderForm product={product} compact />
-            </div>
           </div>
         </div>
       </section>
