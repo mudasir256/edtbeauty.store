@@ -96,13 +96,11 @@ async function handleOrder(req: Request, env: Env, ctx: Ctx) {
   const delivery = deliveryFor(subtotal);
   const total = subtotal + delivery;
 
-  // Same phone + same product within 6 hours → the same order (double taps, reloads, a second tab).
+  // Same phone + same product within 6 hours: still a new order (a customer may really order again),
+  // but the shop email is marked [REPEAT?] with the earlier order id, to check on WhatsApp.
+  // True double submits (double tap, network retry) carry the same key and are caught above.
   const dupKey = `dup/${phone}/${product.slug}`;
-  const dup = await cache.get(dupKey);
-  if (dup) {
-    if (key) await cache.put(`key/${key}`, dup);
-    return json({ ok: true, orderId: dup, repeat: true });
-  }
+  const repeatOf = await cache.get(dupKey);
 
   if (!env.RESEND_API_KEY) {
     console.error("RESEND_API_KEY is not set");
@@ -116,6 +114,7 @@ async function handleOrder(req: Request, env: Env, ctx: Ctx) {
     id: orderId,
     placed: now.toLocaleString("en-GB", { timeZone: "Asia/Karachi", dateStyle: "medium", timeStyle: "short" }),
     check: ms > 0 && ms < 2000,
+    repeatOf,
     name,
     phone,
     email,
@@ -143,7 +142,7 @@ async function handleOrder(req: Request, env: Env, ctx: Ctx) {
     from,
     to: [to],
     reply_to: email || undefined,
-    subject: `${order.check ? "[CHECK] " : ""}New order ${orderId} · ${formatPkr(total)} · ${name} (${city})`,
+    subject: `${repeatOf ? "[REPEAT?] " : ""}${order.check ? "[CHECK] " : ""}New order ${orderId} · ${formatPkr(total)} · ${name} (${city})`,
     html: shopEmailHtml(order),
     text: shopEmailText(order),
     tags: [{ name: "type", value: "shop_order" }],
@@ -182,6 +181,8 @@ type Order = {
   id: string;
   placed: string;
   check: boolean;
+  /** Earlier order id from the same phone for the same product within 6 hours, or "". */
+  repeatOf: string;
   name: string;
   phone: string;
   email: string;
@@ -222,8 +223,9 @@ function newOrderId(now: Date) {
 }
 
 /**
- * Short-lived memory of recent orders (6 h) in Cloudflare's edge cache, so a retried or repeated
- * submit returns the same order id instead of sending a second email. Best effort, per data centre.
+ * Short-lived memory of recent orders (6 h) in Cloudflare's edge cache: a retried submit (same key)
+ * returns the same order id without a second email, and a new order from the same phone for the same
+ * product is flagged [REPEAT?] in the shop email. Best effort, per data centre.
  */
 class OrderCache {
   constructor(private origin: string) {}
@@ -300,7 +302,7 @@ function shopEmailHtml(o: Order) {
     `Hello ${o.name}, this is Edit Beauty. We would like to confirm your order ${o.id} (${o.product} — ${o.pkg}, ${formatPkr(o.total)} COD). Address: ${o.address}, ${o.city}. Is this correct?`,
   )}`;
   const body = `
-<p style="margin:0 0 4px;font-family:Arial,sans-serif;font-size:11px;letter-spacing:2px;color:${GOLD}">NEW ORDER${o.check ? " · PLEASE CHECK (form filled very fast)" : ""}</p>
+<p style="margin:0 0 4px;font-family:Arial,sans-serif;font-size:11px;letter-spacing:2px;color:${GOLD}">NEW ORDER${o.check ? " · PLEASE CHECK (form filled very fast)" : ""}${o.repeatOf ? ` · REPEAT? Same phone ordered ${esc(o.repeatOf)} in the last 6 hours` : ""}</p>
 <h1 style="margin:0;font-size:26px;font-weight:normal">${esc(o.id)}<br><span style="white-space:nowrap">${esc(formatPkr(o.total))}</span></h1>
 <p style="margin:6px 0 22px;font-family:Arial,sans-serif;font-size:13px;color:${STONE}">${esc(o.placed)} (Pakistan time)</p>
 ${rows([
@@ -335,6 +337,7 @@ ${rows([
 function shopEmailText(o: Order) {
   return [
     `NEW ORDER ${o.id}${o.check ? " (CHECK: form filled very fast)" : ""}`,
+    ...(o.repeatOf ? [`REPEAT? Same phone ordered ${o.repeatOf} in the last 6 hours. Confirm on WhatsApp it is a new order.`] : []),
     `${o.placed} (Pakistan time)`,
     "",
     `Customer: ${o.name}`,
