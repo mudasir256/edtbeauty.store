@@ -14,6 +14,22 @@ const TT_NAMES: Record<string, string> = {
   Lead: "SubmitForm",
 };
 
+/** TikTok wants products as contents[{content_id…}], not Meta's content_ids (else "Missing content_id"). */
+function forTikTok(data: Record<string, unknown>) {
+  const ids = Array.isArray(data.content_ids) ? (data.content_ids as string[]) : [];
+  if (!ids.length) return data;
+  const { content_ids: _ids, num_items, ...rest } = data;
+  return {
+    ...rest,
+    contents: ids.map((id) => ({
+      content_id: id,
+      content_type: data.content_type || "product",
+      content_name: data.content_name,
+      quantity: Number(num_items) || 1,
+    })),
+  };
+}
+
 /**
  * Fires one standard event on Meta, TikTok and GA4.
  * eventId lets Meta/TikTok de-duplicate if you add the server-side APIs later.
@@ -24,7 +40,7 @@ export function track(event: string, data: Record<string, unknown> = {}, eventId
     window.fbq?.("track", event, data, eventId ? { eventID: eventId } : undefined);
   } catch {}
   try {
-    window.ttq?.track(TT_NAMES[event] || event, data, eventId ? { event_id: eventId } : undefined);
+    window.ttq?.track(TT_NAMES[event] || event, forTikTok(data), eventId ? { event_id: eventId } : undefined);
   } catch {}
   try {
     window.gtag?.("event", event === "Purchase" ? "purchase" : event, data);

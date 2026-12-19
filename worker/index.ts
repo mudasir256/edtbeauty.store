@@ -39,6 +39,13 @@ export default {
         return json({ ok: false, error: "We couldn't save your order right now. Please try again." }, 500);
       }
     }
+    if (url.pathname === "/api/client-error") {
+      // Crash reports from visitors' browsers (lib/recover.ts). They only go to the Worker logs.
+      if (req.method !== "POST") return new Response(null, { status: 405 });
+      const raw = (await req.text()).slice(0, 4000);
+      console.error("client-error", raw, req.headers.get("cf-ipcountry") || "");
+      return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
+    }
     return env.ASSETS.fetch(req);
   },
 };
