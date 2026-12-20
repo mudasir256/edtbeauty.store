@@ -169,7 +169,10 @@ Add customer reviews in **`lib/reviews.ts`**. It has one list per product, with 
 
 - Add **real** customer reviews in `lib/reviews.ts` (with permission). The reviews section stays hidden until you do.
 - Meta and TikTok often reject ads whose landing page shows before/after photos or weight-loss claims. The gallery
-  keeps the Dubai images (GlutaWhite image 6, NICONI images 4–5, the Rubina image); move them out of `images` for
-  products you advertise if an ad is rejected.
+  keeps the Dubai images (GlutaWhite image 6, NICONI images 4–5); move them out of `images` for products you
+  advertise if an ad is rejected.
+- Never list a weight-loss / slimming product on this site: TikTok rejects every ad pointing at the domain
+  ("Prohibited Industry - Weight Loss" in Pakistan), because each page links to every product. The By Rubina
+  Weightless Solution was removed for this reason (Dec 2026).
 - Use Sales / Conversion campaigns once the pixels have Purchase events.
 # edtbeauty.store

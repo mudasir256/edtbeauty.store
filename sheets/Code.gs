@@ -122,21 +122,6 @@ var CATALOG = {
         "price": 10999
       }
     }
-  },
-  "by-rubina-weightless-solution": {
-    "name": "By Rubina Weightless Solution – Natural Herbal Formula",
-    "packages": {
-      "1": {
-        "label": "1 Jar",
-        "qty": 1,
-        "price": 2499
-      },
-      "2": {
-        "label": "2 Jars",
-        "qty": 2,
-        "price": 4499
-      }
-    }
   }
 };
 var DELIVERY_FEE = 0;

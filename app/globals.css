@@ -111,8 +111,7 @@ details > summary::-webkit-details-marker {
 /* Shop category filter (components/ShopFilter.tsx) */
 [data-filter="Face"] [data-cat]:not([data-cat="Face"]),
 [data-filter="Hair"] [data-cat]:not([data-cat="Hair"]),
-[data-filter="Men"] [data-cat]:not([data-cat="Men"]),
-[data-filter="Wellness"] [data-cat]:not([data-cat="Wellness"]) {
+[data-filter="Men"] [data-cat]:not([data-cat="Men"]) {
   display: none;
 }
 [data-filter] [data-cat] {

@@ -74,8 +74,4 @@ export const customerReviews: Record<string, Review[]> = {
   "kamira-gold-caviar-cream": [
     // { name: "", city: "", text: "", rating: 5 },
   ],
-
-  "by-rubina-weightless-solution": [
-    // { name: "", city: "", text: "", rating: 5 },
-  ],
 };

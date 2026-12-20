@@ -17,13 +17,12 @@ export type Package = {
   badge?: string;
 };
 
-export type Category = "Face" | "Hair" | "Men" | "Wellness";
+export type Category = "Face" | "Hair" | "Men";
 
 export const categories: { id: Category; label: string; blurb: string; image: string }[] = [
   { id: "Face", label: "Face care", blurb: "Night cream, mask & luxury care", image: "/products/glutawhite/2" },
   { id: "Hair", label: "Hair", blurb: "Organic elixir oil", image: "/products/hair-oil/1" },
   { id: "Men", label: "For him", blurb: "De-tan for face & body", image: "/products/niconi/1" },
-  { id: "Wellness", label: "Wellness", blurb: "Herbal daily formula", image: "/products/rubina/1" },
 ];
 
 export type Review = {
@@ -366,46 +365,6 @@ export const products: Product[] = [
     howTo: ["Apply after serum, morning or evening.", "Massage until the cream melts in."],
     packages: [{ id: "1", label: "1 Cream", qty: 1, price: 10999, compareAt: 13999 }],
     reviews: [],
-  },
-  {
-    slug: "by-rubina-weightless-solution",
-    name: "By Rubina Weightless Solution – Natural Herbal Formula",
-    shortName: "Weightless Solution",
-    vendor: "By Rubina",
-    tag: "Wellness",
-    category: "Wellness",
-    hero: false,
-    tagline: "A herbal addition to your daily routine",
-    sizeNote: "Herbal powder · daily use",
-    bestFor: "Adults with an active lifestyle",
-    description:
-      "A natural herbal formula made to complement balanced nutrition and an active routine. Made with herbal ingredients and presented as a simple addition to your daily wellness habits.",
-    images: ["/products/rubina/1"],
-    benefits: [
-      "Natural herbal formula",
-      "Made with herbal ingredients",
-      "Supports healthy digestion as part of a balanced diet",
-      "Designed to complement an active lifestyle",
-    ],
-    ingredients: [{ name: "Herbal blend", note: "See the pack for the full ingredient list." }],
-    howTo: [
-      "Use as directed on the pack.",
-      "Pair with balanced meals, water and daily activity.",
-    ],
-    packages: [
-      { id: "1", label: "1 Jar", qty: 1, price: 2499, compareAt: 3499 },
-      {
-        id: "2",
-        label: "2 Jars",
-        qty: 2,
-        price: 4499,
-        compareAt: 6998,
-        badge: "Save more",
-      },
-    ],
-    reviews: [],
-    disclaimer:
-      "Food supplement, not a medicine. Not for pregnant or breastfeeding women or anyone under 18. Ask your doctor before use if you have a medical condition or take medication. Results depend on diet and activity.",
   },
 ];
 
